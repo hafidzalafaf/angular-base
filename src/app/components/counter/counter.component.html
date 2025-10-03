@@ -1,0 +1,37 @@
+<div class="counter-container">
+  <h3>Counter Component</h3>
+  <p class="description">
+    Similar to React's useState hook, this component manages local state.
+    In Angular, we use class properties and methods instead of hooks.
+  </p>
+  
+  <div class="counter-display">
+    <span class="count-value">{{ count }}</span>
+  </div>
+  
+  <div class="counter-controls">
+    <button (click)="decrement()" class="btn btn-secondary">
+      - {{ step }}
+    </button>
+    
+    <button (click)="reset()" class="btn btn-outline">
+      Reset
+    </button>
+    
+    <button (click)="increment()" class="btn btn-primary">
+      + {{ step }}
+    </button>
+  </div>
+  
+  <div class="step-control">
+    <label for="step">Step size:</label>
+    <input 
+      id="step" 
+      type="number" 
+      [value]="step" 
+      (input)="onStepChange($any($event.target).value)"
+      min="1"
+      class="step-input"
+    >
+  </div>
+</div>

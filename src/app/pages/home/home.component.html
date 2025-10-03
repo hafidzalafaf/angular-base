@@ -1,0 +1,37 @@
+<div class="home-container">
+  <section class="hero">
+    <div class="container">
+      <h1>{{ title }}</h1>
+      <p class="lead">
+        A comprehensive starter kit designed for React developers learning Angular.
+        Explore components, services, routing, and more!
+      </p>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <h2>Key Angular Concepts</h2>
+      <div class="features-grid">
+        <div *ngFor="let feature of features" class="feature-card">
+          <div class="feature-icon">{{ feature.icon }}</div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-components">
+    <div class="container">
+      <h2>Demo Components</h2>
+      <p>Explore these components to see Angular concepts in action:</p>
+      
+      <!-- Counter Component Demo -->
+      <app-counter></app-counter>
+      
+      <!-- User List Component Demo -->
+      <app-user-list></app-user-list>
+    </div>
+  </section>
+</div>

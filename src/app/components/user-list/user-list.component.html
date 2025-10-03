@@ -1,0 +1,35 @@
+<div class="user-list-container">
+  <h3>User List Component</h3>
+  <p class="description">
+    Similar to React's useEffect and fetch, this component loads data on mount.
+    Angular uses services with dependency injection and RxJS observables.
+  </p>
+
+  <div class="controls">
+    <button (click)="refreshUsers()" [disabled]="loading" class="btn btn-primary">
+      {{ loading ? 'Loading...' : 'Refresh Users' }}
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading users...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+    <button (click)="refreshUsers()" class="btn btn-outline">Try Again</button>
+  </div>
+
+  <div *ngIf="!loading && !error && users.length > 0" class="user-grid">
+    <div *ngFor="let user of users" class="user-card">
+      <h4>{{ user.name }}</h4>
+      <p class="username">{{ '@' + user.username }}</p>
+      <p class="email">{{ user.email }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && users.length === 0" class="empty-state">
+    <p>No users found.</p>
+  </div>
+</div>
